@@ -5,6 +5,8 @@
 
 An interactive editorial showcase exploring five visual directions shaping brand design in 2026. The experience is presented as a full-screen horizontal story, pairing art direction and motion with short notes on how each trend can be used.
 
+🌐 **Live website:** [halftone.designwavee.com](https://halftone.designwavee.com/)
+
 ## Explore the experience
 
 The presentation moves through eight full-screen panels:
