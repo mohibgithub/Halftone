@@ -1,5 +1,8 @@
 # HALFTONE - 2026 Design Trends
 
+<img width="1086" height="1448" alt="image" src="https://github.com/user-attachments/assets/0c368528-76d1-4380-93f9-23f575aaa85d" />
+
+
 An interactive editorial showcase exploring five visual directions shaping brand design in 2026. The experience is presented as a full-screen horizontal story, pairing art direction and motion with short notes on how each trend can be used.
 
 ## Explore the experience
