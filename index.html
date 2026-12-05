@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HALFTONE. — 2026 Design Trends</title>
+<meta name="description" content="2026's biggest design trends aren't new — an interactive editorial showcase by HALFTONE." />
+<meta property="og:title" content="HALFTONE. — 2026 Design Trends" />
+<meta property="og:description" content="2026's biggest design trends aren't new — an interactive editorial showcase by HALFTONE." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue: #5f93cf;
+    --paper: #f3f3f2;
+    --warm: #f7f6f3;
+    --ink: #151515;
+    --dark: #111317;
+    --dark-alt: #14161b;
+    --accent: #2f62e0;
+    --accent-light: #6d9bff;
+    --yellow: #f2c200;
+    --hairline: rgba(21, 21, 21, .09);
+    --hairline-light: rgba(255, 255, 255, .14);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  body {
+    font-family: "Lexend", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Top Horizontal Progress Hairline */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 60;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    transition: transform .68s cubic-bezier(.22, .8, .2, 1);
+    pointer-events: none;
+  }
+
+  /* Sticky Top Navigation (3-Zone Contract, Zero Pills, No Arrows/Bullets) */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1rem clamp(1.25rem, 4vw, 3.5rem);
+    color: #fff;
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease, backdrop-filter .35s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .topbar.scrolled {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(17, 19, 23, .42);
+    border-bottom-color: rgba(255, 255, 255, .08);
+  }
+
+  .topbar.light-bar {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(243, 243, 242, .72);
+    color: var(--ink);
+    border-bottom-color: rgba(21, 21, 21, .08);
+  }
+
+  .topbar-brand {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: none;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .topbar-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+  }
+
+  .topbar-nav button {
+    font-family: inherit;
+    font-size: .78rem;
+    font-weight: 300;
+    letter-spacing: .04em;
+    color: inherit;
+    background: none;
+    border: 0;
+    opacity: .68;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    padding: .25rem 0;
+    cursor: pointer;
+    transition: opacity .2s ease;
+  }
+
+  .topbar-nav button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .topbar-nav button:hover,
+  .topbar-nav button.active {
+    opacity: 1;
+  }
+
+  .topbar-nav button.active::after,
+  .topbar-nav button:hover::after {
+    transform: scaleX(1);
+  }
+
+  .topbar-cta {
+    font-family: inherit;
+    font-size: .78rem;
+    font-weight: 400;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    padding: .48rem 1.05rem;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+
+  .topbar-cta:hover {
+    background: #fff;
+    color: var(--dark);
+    border-color: #fff;
+  }
+
+  .topbar.light-bar .topbar-cta:hover {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .topbar-nav {
+      display: none;
+    }
+  }
+
+  /* Horizontal Full-Screen Track */
+  .viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .viewport.dragging {
+    cursor: grabbing;
+  }
+
+  .track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    will-change: transform;
+  }
+
+  .slide {
+    flex: 0 0 100vw;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle cinematic grain overlay on dark surfaces */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .035;
+    background-image: radial-gradient(rgba(255, 255, 255, .7) 1px, transparent 0);
+    background-size: 3px 3px;
+    z-index: 1;
+  }
+
+  /* =========================================================
+     SLIDE 0: COVER HERO (Full Bleed)
+     ========================================================= */
+  .sec-cover {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .cover-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sec-cover img.ph {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    pointer-events: none;
+  }
+
+  .cover-t {
+    position: absolute;
+    color: #fff;
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 1.14;
+    pointer-events: none;
+  }
+
+  .cover-kick {
+    left: clamp(1.5rem, 5vw, 5rem);
+    top: 11%;
+    font-size: clamp(.95rem, 1.55vw, 1.45rem);
+    letter-spacing: .04em;
+  }
+
+  .cover-design {
+    left: clamp(1.3rem, 4.5vw, 4.5rem);
+    top: 13.5%;
+    font-size: clamp(4.2rem, 9.8vw, 9.5rem);
+    text-transform: none;
+    letter-spacing: -.03em;
+    line-height: .95;
+  }
+
+  .cover-script {
+    left: 53%;
+    top: 8.5%;
+    font-family: "Pinyon Script", cursive;
+    font-weight: 400;
+    font-size: clamp(5rem, 12.5vw, 12rem);
+    line-height: .9;
+    text-transform: none;
+    z-index: 3;
+  }
+
+  .cover-arent {
+    right: clamp(1.5rem, 5vw, 5rem);
+    top: 24%;
+    font-size: clamp(1.1rem, 2vw, 1.9rem);
+    text-align: right;
+    z-index: 3;
+  }
+
+  .band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 43%;
+    height: clamp(136px, 25vh, 250px);
+    overflow: hidden;
+    z-index: 4;
+  }
+
+  .band-row {
+    display: flex;
+    height: 100%;
+    gap: .55rem;
+    will-change: transform;
+  }
+
+  .band-card {
+    flex: 0 0 clamp(136px, 25vh, 250px);
+    width: clamp(136px, 25vh, 250px);
+    height: 100%;
+    background-repeat: no-repeat;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  }
+
+  .cover-found {
+    left: clamp(1.5rem, 5vw, 5rem);
+    bottom: 8%;
+    font-size: clamp(1.1rem, 1.95vw, 1.85rem);
+    z-index: 4;
+  }
+
+  .cover-nts {
+    right: clamp(1.5rem, 5vw, 5rem);
+    bottom: 11.5%;
+    font-size: clamp(1.1rem, 1.95vw, 1.85rem);
+    text-align: right;
+    z-index: 4;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    right: clamp(1.5rem, 5vw, 5rem);
+    bottom: 5%;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .82);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     SHARED EDITORIAL ANIMATIONS & DRAGGABLE PIECES
+     ========================================================= */
+  .head-anim span {
+    display: block;
+    overflow: hidden;
+  }
+
+  .head-anim i {
+    display: block;
+    font-style: normal;
+    transform: translateY(108%);
+    transition: transform .95s cubic-bezier(.2, .75, .2, 1) .12s;
+  }
+
+  .head-anim span:nth-child(2) i {
+    transition-delay: .2s;
+  }
+
+  .slide.on .head-anim i {
+    transform: none;
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .85s cubic-bezier(.2, .75, .2, 1) .22s, transform .85s cubic-bezier(.2, .75, .2, 1) .22s;
+  }
+
+  .slide.on .fade-up {
+    opacity: 1;
+    transform: none;
+  }
+
+  .piece {
+    position: absolute;
+    background-repeat: no-repeat;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .16);
+    cursor: grab;
+    touch-action: none;
+    clip-path: inset(100% 0 0 0);
+    transition:
+      clip-path .9s cubic-bezier(.65, 0, .25, 1) var(--d, 0s),
+      box-shadow .22s ease,
+      transform .2s ease;
+    will-change: transform, clip-path;
+  }
+
+  .slide.on .piece {
+    clip-path: inset(0);
+  }
+
+  .piece:hover {
+    box-shadow: 0 22px 48px rgba(0, 0, 0, .24);
+  }
+
+  .piece.lift {
+    cursor: grabbing;
+    box-shadow: 0 32px 64px rgba(0, 0, 0, .38);
+    transition: clip-path .9s cubic-bezier(.65, 0, .25, 1) var(--d, 0s);
+  }
+
+  .t-num {
+    font-size: clamp(.95rem, 1.3vw, 1.25rem);
+    font-weight: 400;
+    letter-spacing: .08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .t-head {
+    font-size: clamp(2.1rem, 4.8vw, 5rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.03;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+
+  .t-copy {
+    font-size: clamp(.9rem, 1.18vw, 1.15rem);
+    font-weight: 300;
+    line-height: 1.55;
+    max-width: 44ch;
+  }
+
+  /* =========================================================
+     SLIDE 1: 01 SURVEILLANCE GRAPHICS
+     Dark Control-Room Split + Tactile Evidence Collage
+     ========================================================= */
+  .sec-01 {
+    background: var(--dark);
+    color: #f3f3f2;
+    display: grid;
+    grid-template-columns: minmax(320px, 40%) 1fr;
+    align-items: center;
+    padding: clamp(4.8rem, 8.5vh, 6.5rem) clamp(1.5rem, 5vw, 5rem) clamp(2rem, 4vh, 3.5rem);
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .sec-01::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 74% 48%, rgba(47, 98, 224, .14), transparent 55%);
+    pointer-events: none;
+  }
+
+  .sec-01 .info {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    border-top: 1px solid var(--hairline-light);
+    padding-top: 1.5rem;
+  }
+
+  .sec-01 .t-num {
+    color: var(--accent-light);
+  }
+
+  .sec-01 .t-copy {
+    color: rgba(243, 243, 242, .78);
+  }
+
+  .stage-01 {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background:
+      linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 25% 100%,
+      linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 100% 33.333%;
+    z-index: 2;
+  }
+
+  .sec-01 .extra-box {
+    position: absolute;
+    left: 34%;
+    top: 46%;
+    width: 11%;
+    height: 13%;
+    border: 2px solid var(--yellow);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* =========================================================
+     SLIDE 2: 02 NAIVE ILLUSTRATION
+     Top Editorial Band + Wide Staggered Exhibition Floor
+     ========================================================= */
+  .sec-02 {
+    background: var(--paper);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(4.8rem, 8.5vh, 6.5rem) clamp(1.5rem, 5vw, 5rem) clamp(2rem, 4vh, 3rem);
+    gap: 1.5rem;
+  }
+
+  .sec-02 .top-row {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: clamp(1.25rem, 4vw, 4rem);
+    align-items: end;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: clamp(1rem, 2.2vh, 2rem);
+    position: relative;
+    z-index: 3;
+  }
+
+  .sec-02 .title-group {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+  }
+
+  .sec-02 .t-num {
+    color: var(--accent);
+  }
+
+  .sec-02 .t-copy {
+    color: rgba(21, 21, 21, .78);
+    justify-self: end;
+  }
+
+  .stage-02 {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    width: 100%;
+    z-index: 2;
+  }
+
+  .sec-02 .extra-scribble {
+    position: absolute;
+    left: 23%;
+    top: -3%;
+    width: clamp(95px, 13vw, 190px);
+    height: clamp(70px, 9.5vw, 140px);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .sec-02 .extra-scribble svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* =========================================================
+     SLIDE 3: 03 PUNK / GRUNGE
+     Diagonal Zine Spread: Top-Right Copy + Central Stack + Bottom-Left Title
+     ========================================================= */
+  .sec-03 {
+    background: #e8e6e1;
+    color: var(--ink);
+    padding: clamp(4.8rem, 8.5vh, 6.5rem) clamp(1.5rem, 5vw, 5rem) clamp(1.75rem, 3.5vh, 3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+
+  .sec-03 .copy-corner {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 4;
+    align-self: flex-end;
+    max-width: 40ch;
+    border-top: 1px solid rgba(21, 21, 21, .18);
+    padding-top: .85rem;
+  }
+
+  .sec-03 .stage-03 {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    width: 100%;
+    z-index: 2;
+  }
+
+  .sec-03 .title-corner {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    pointer-events: none;
+  }
+
+  .sec-03 .t-num {
+    color: var(--accent);
+  }
+
+  /* =========================================================
+     SLIDE 4: 04 CURATED OBJECTS
+     Archival Specimen Table (Left Wide Flat-Lay + Right Editorial Column)
+     ========================================================= */
+  .sec-04 {
+    background: var(--warm);
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 34%);
+    align-items: center;
+    padding: clamp(4.8rem, 8.5vh, 6.5rem) clamp(1.5rem, 5vw, 5rem) clamp(2rem, 4vh, 3.5rem);
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .stage-04 {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-right: 1px solid var(--hairline);
+    z-index: 2;
+  }
+
+  .sec-04 .info {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .sec-04 .t-num {
+    color: var(--accent);
+  }
+
+  .sec-04 .t-copy {
+    color: rgba(21, 21, 21, .78);
+    border-top: 1px solid var(--hairline);
+    padding-top: 1.25rem;
+  }
+
+  /* =========================================================
+     SLIDE 5: 05 DISTORTED PORTRAITS
+     Cinematic Dark Filmstrip Cascade + Top Split Header
+     ========================================================= */
+  .sec-05 {
+    background: var(--dark-alt);
+    color: #f3f3f2;
+    padding: clamp(4.8rem, 8.5vh, 6.5rem) clamp(1.5rem, 5vw, 5rem) clamp(2rem, 4vh, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .sec-05::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 25% 25%, rgba(95, 147, 207, .14), transparent 50%);
+    pointer-events: none;
+  }
+
+  .sec-05 .header-band {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    position: relative;
+    z-index: 4;
+  }
+
+  .sec-05 .title-group {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+  }
+
+  .sec-05 .t-num {
+    color: var(--accent-light);
+  }
+
+  .sec-05 .t-copy {
+    color: rgba(243, 243, 242, .78);
+    max-width: 42ch;
+    padding-top: .35rem;
+  }
+
+  .stage-05 {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    width: 100%;
+    z-index: 2;
+  }
+
+  /* =========================================================
+     SLIDE 6: END CARD (Sky-Blue Signature + Self-Drawing Loop)
+     ========================================================= */
+  .sec-end {
+    background: linear-gradient(180deg, #86b1e2 0%, #a5c6ec 48%, #d4e3f3 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(5.5rem, 10vh, 8rem) clamp(1.5rem, 6vw, 6.5rem) clamp(3.5rem, 6.5vh, 5rem);
+  }
+
+  .gv {
+    position: absolute;
+    left: 8.6%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, .2);
+    pointer-events: none;
+  }
+
+  .gh {
+    position: absolute;
+    top: 45%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, .2);
+    pointer-events: none;
+  }
+
+  .sec-end h2 {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(2.4rem, 5.5vw, 5.4rem);
+    font-weight: 300;
+    line-height: 1.06;
+    text-transform: uppercase;
+    letter-spacing: -.015em;
+    max-width: 14ch;
+    margin-left: 5%;
+  }
+
+  .end-bottom {
+    position: relative;
+    z-index: 2;
+    margin-left: 5%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 3.5vh, 3.25rem);
+  }
+
+  .sec-end p {
+    font-size: clamp(1.15rem, 2.2vw, 2.1rem);
+    line-height: 1.3;
+    font-weight: 300;
+    max-width: 34ch;
+  }
+
+  .end-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cta {
+    position: relative;
+    font-size: clamp(1.35rem, 2.3vw, 2.2rem);
+    font-weight: 300;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-block;
+    color: #fff;
+    background: none;
+    border: 0;
+    font-family: inherit;
+    padding: 0;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-2deg); }
+    75% { transform: rotate(2deg); }
+  }
+
+  .cta:hover {
+    animation: wiggle .5s ease;
+  }
+
+  .cta svg {
+    position: absolute;
+    left: -20%;
+    top: -62%;
+    width: 150%;
+    height: 220%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .cta path {
+    fill: none;
+    stroke: #2d6ee8;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s cubic-bezier(.6, 0, .2, 1) .35s;
+  }
+
+  .sec-end.on .cta path {
+    stroke-dashoffset: 0;
+  }
+
+  .end-brand {
+    font-size: clamp(1.1rem, 1.8vw, 1.7rem);
+    font-weight: 500;
+    letter-spacing: .18em;
+    color: #fff;
+  }
+
+  /* =========================================================
+     SLIDE 7: FOOTER PANEL (Last Right-to-Left Scroll)
+     ========================================================= */
+  .sec-footer {
+    background: #0e1014;
+    color: #f3f3f2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(5.5rem, 10vh, 8rem) clamp(1.5rem, 5vw, 5rem) clamp(2rem, 4vh, 3rem);
+  }
+
+  .footer-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 68ch;
+  }
+
+  .footer-kicker {
+    font-size: .82rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+  }
+
+  .footer-statement {
+    font-size: clamp(2rem, 4.4vw, 4.4rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: clamp(2rem, 4vh, 3.25rem) 0;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+  }
+
+  .footer-brand {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: .18em;
+    margin-bottom: .9rem;
+  }
+
+  .footer-desc {
+    font-size: .95rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(243, 243, 242, .64);
+    max-width: 36ch;
+  }
+
+  .footer-col h3 {
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(243, 243, 242, .45);
+    margin-bottom: 1rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+  }
+
+  .footer-links a,
+  .footer-links button {
+    font-family: inherit;
+    font-size: .92rem;
+    font-weight: 300;
+    color: rgba(243, 243, 242, .82);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    transition: color .2s ease, transform .2s ease;
+  }
+
+  .footer-links a:hover,
+  .footer-links button:hover {
+    color: var(--accent-light);
+    transform: translateX(4px);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: .8rem;
+    font-weight: 300;
+    color: rgba(243, 243, 242, .48);
+  }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  /* =========================================================
+     INQUIRY MODAL (Real Action for "Let's Talk")
+     ========================================================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 16, .72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-card {
+    background: var(--paper);
+    color: var(--ink);
+    width: 100%;
+    max-width: 520px;
+    padding: 2.25rem;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+    transform: translateY(16px);
+    transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .modal-backdrop.open .modal-card {
+    transform: translateY(0);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-head h3 {
+    font-size: 1.45rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -.01em;
+  }
+
+  .modal-close {
+    background: transparent;
+    border: 1px solid rgba(21, 21, 21, .2);
+    color: var(--ink);
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .modal-close:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .modal-field label {
+    display: block;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: .35rem;
+    color: rgba(21, 21, 21, .7);
+  }
+
+  .modal-field input,
+  .modal-field select,
+  .modal-field textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 300;
+    padding: .65rem .8rem;
+    background: #fff;
+    border: 1px solid rgba(21, 21, 21, .16);
+    color: var(--ink);
+    outline: none;
+  }
+
+  .modal-field input:focus,
+  .modal-field select:focus,
+  .modal-field textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .modal-submit {
+    margin-top: .5rem;
+    padding: .85rem 1.4rem;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 400;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+    transition: background-color .2s ease;
+  }
+
+  .modal-submit:hover {
+    background: var(--accent);
+  }
+
+  .modal-success {
+    padding: 1.25rem 0 .5rem;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  /* =========================================================
+     RESPONSIVE ADJUSTMENTS
+     ========================================================= */
+  @media (max-width: 960px) {
+    .sec-01,
+    .sec-04 {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .sec-04 .info {
+      order: -1;
+    }
+
+    .stage-01,
+    .stage-04 {
+      flex: 1;
+      min-height: 0;
+      height: auto;
+      border-right: 0;
+    }
+
+    .sec-02 .top-row,
+    .sec-05 .header-band {
+      grid-template-columns: 1fr;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .85rem;
+    }
+
+    .sec-02 .t-copy {
+      justify-self: start;
+    }
+
+    .sec-end h2,
+    .end-bottom {
+      margin-left: 0;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .head-anim i,
+    .fade-up,
+    .piece,
+    .cta path {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+      clip-path: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="topbar" id="topbar">
+  <button type="button" class="topbar-brand" data-go="0">HALFTONE.</button>
+  <nav class="topbar-nav" aria-label="Trend chapters">
+    <button type="button" data-go="1">01 Surveillance</button>
+    <button type="button" data-go="2">02 Naive</button>
+    <button type="button" data-go="3">03 Punk</button>
+    <button type="button" data-go="4">04 Curated</button>
+    <button type="button" data-go="5">05 Distorted</button>
+  </nav>
+  <button class="topbar-cta" type="button" id="openInquiryTop">Let's talk</button>
+</header>
+
+<div class="viewport" id="viewport">
+  <main class="track" id="track">
+    <!-- Slide 0: Cover -->
+    <section class="slide sec-cover on" data-theme="dark">
+      <div class="cover-stage">
+        <img class="ph" alt="Editorial portrait in cream knitwear on powder-blue backdrop" referrerpolicy="no-referrer" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_110008_97f7187c-1b33-4746-ac94-dc00336495be.png&w=1600&q=88" />
+        <div class="cover-t cover-kick">2026's biggest</div>
+        <div class="cover-t cover-design">Design</div>
+        <img class="ph" alt="" aria-hidden="true" referrerpolicy="no-referrer" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_110121_f40c2be8-ab96-4085-a3aa-7314ae0f62d6.png&w=1600&q=88" />
+        <div class="cover-t cover-script">Trends</div>
+        <div class="cover-t cover-arent">Aren't<br>new</div>
+        <div class="band" id="band">
+          <div class="band-row" id="bandRow"></div>
+        </div>
+        <div class="cover-t cover-found">They've<br>simply<br>found.</div>
+        <div class="cover-t cover-nts">New<br>things<br>to say</div>
+        <div class="scroll-cue">Scroll to explore</div>
+      </div>
+    </section>
+
+    <!-- Slide 1: 01 Surveillance graphics -->
+    <section class="slide sec-01 grain" data-theme="dark">
+      <div class="info">
+        <div class="t-num">01</div>
+        <h2 class="t-head head-anim"><span><i>Surveillance</i></span><span><i>graphics</i></span></h2>
+        <p class="t-copy fade-up">Security-cam stills, timecodes and tracking boxes turn the act of watching into a visual language. It reads exact, a little uneasy and unmistakably online, which makes it a natural fit for tech, safety and culture brands.</p>
+      </div>
+      <div class="stage-01" id="stage-01">
+        <div class="extra-box"></div>
+      </div>
+    </section>
+
+    <!-- Slide 2: 02 Naive illustration -->
+    <section class="slide sec-02" data-theme="light">
+      <div class="top-row">
+        <div class="title-group">
+          <div class="t-num">02</div>
+          <h2 class="t-head head-anim"><span><i>Naive</i></span><span><i>illustration</i></span></h2>
+        </div>
+        <p class="t-copy fade-up">Wobbly lines, odd proportions and quick, unplanned marks bring the warmth back. It has no interest in looking technically perfect; it feels playful, friendly and human, ideal for brands that want to seem looser and more open.</p>
+      </div>
+      <div class="stage-02" id="stage-02">
+        <div class="extra-scribble">
+          <svg viewBox="0 0 100 80" fill="none" stroke="#f3cf2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 60C30 10 40 70 55 25S80 50 92 12"/>
+            <path d="M14 72C34 30 52 66 68 30"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: 03 Punk/ grunge -->
+    <section class="slide sec-03" data-theme="light">
+      <div class="copy-corner">
+        <p class="t-copy fade-up">Smudged type, xerox grain and ripped-paper layouts pull straight from homemade zines and gig flyers. Today that noise is how brands say independent, urgent and not interested in blending in.</p>
+      </div>
+      <div class="stage-03" id="stage-03"></div>
+      <div class="title-corner">
+        <div class="t-num">03</div>
+        <h2 class="t-head head-anim"><span><i>Punk/</i></span><span><i>grunge</i></span></h2>
+      </div>
+    </section>
+
+    <!-- Slide 4: 04 Curated objects -->
+    <section class="slide sec-04" data-theme="light">
+      <div class="stage-04" id="stage-04"></div>
+      <div class="info">
+        <div class="t-num">04</div>
+        <h2 class="t-head head-anim"><span><i>Curated</i></span><span><i>objects</i></span></h2>
+        <p class="t-copy fade-up">Things are shot, scanned or drawn, then laid out like a private collection. Instead of one perfect hero image, brands build a world out of what they keep: ingredients, tools, references, products and the small details that show taste.</p>
+      </div>
+    </section>
+
+    <!-- Slide 5: 05 Distorted portraits -->
+    <section class="slide sec-05 grain" data-theme="dark">
+      <div class="header-band">
+        <div class="title-group">
+          <div class="t-num">05</div>
+          <h2 class="t-head head-anim"><span><i>Distorted</i></span><span><i>portraits</i></span></h2>
+        </div>
+        <p class="t-copy fade-up">Stretched faces, warped proportions and digital edits turn a familiar portrait into something you can't scroll past. The distortion adds humour, tension and a touch of the surreal, a sharper way for fashion, music and culture brands to show who they are.</p>
+      </div>
+      <div class="stage-05" id="stage-05"></div>
+    </section>
+
+    <!-- Slide 6: End Card -->
+    <section class="slide sec-end" data-theme="dark">
+      <div class="gv"></div>
+      <div class="gh"></div>
+      <h2 class="fade-up">Which one<br>belongs in your<br>brand's world?</h2>
+      <div class="end-bottom">
+        <p class="fade-up">Spotting a trend is easy. Deciding what to take, what to skip and how to make it feel like yours is the real design work.</p>
+        <div class="end-actions">
+          <button class="cta" id="cta" type="button">
+            Let's talk
+            <svg viewBox="0 0 200 80" preserveAspectRatio="none">
+              <path pathLength="1" d="M150 14C112 2 34 6 12 30c-18 20 22 38 82 38 62 0 104-12 102-32C194 16 140 8 96 10 58 12 28 20 22 28" />
+            </svg>
+          </button>
+          <div class="end-brand">HALFTONE.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Footer (Last Scroll) -->
+    <footer class="slide sec-footer grain" data-theme="dark">
+      <div class="footer-hero">
+        <div class="footer-kicker">HALFTONE. Studio · 2026 Design Report</div>
+        <p class="footer-statement head-anim"><span><i>Ready to build something</i></span><span><i>unmistakably yours?</i></span></p>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">HALFTONE.</div>
+          <p class="footer-desc">Independent brand direction and visual identity studio turning cultural shifts into lasting design systems.</p>
+        </div>
+        <div class="footer-col">
+          <h3>2026 Trends Index</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-go="0">Cover — Intro</button></li>
+            <li><button type="button" data-go="1">01 Surveillance graphics</button></li>
+            <li><button type="button" data-go="2">02 Naive illustration</button></li>
+            <li><button type="button" data-go="3">03 Punk/ grunge</button></li>
+            <li><button type="button" data-go="4">04 Curated objects</button></li>
+            <li><button type="button" data-go="5">05 Distorted portraits</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Studio</h3>
+          <ul class="footer-links">
+            <li><button type="button" id="openInquiryFooter">Start a project</button></li>
+            <li><a href="mailto:hello@halftone.studio">hello@halftone.studio</a></li>
+            <li><button type="button" data-go="6">Back to consultation</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 HALFTONE Studio. All rights reserved.</span>
+        <div class="footer-meta">
+          <span>New York</span>
+          <span aria-hidden="true">·</span>
+          <span>London</span>
+          <span aria-hidden="true">·</span>
+          <span>Tokyo</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- Let's Talk Inquiry Modal -->
+<div class="modal-backdrop" id="inquiryModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">Let's talk</h3>
+      <button class="modal-close" type="button" id="closeInquiry" aria-label="Close">✕</button>
+    </div>
+    <form class="modal-form" id="inquiryForm">
+      <div class="modal-field">
+        <label for="inqName">Your name</label>
+        <input id="inqName" type="text" required placeholder="Alex Rivera" />
+      </div>
+      <div class="modal-field">
+        <label for="inqEmail">Email</label>
+        <input id="inqEmail" type="email" required placeholder="alex@brand.com" />
+      </div>
+      <div class="modal-field">
+        <label for="inqTrend">Direction that fits your world</label>
+        <select id="inqTrend">
+          <option value="01 Surveillance graphics">01 Surveillance graphics</option>
+          <option value="02 Naive illustration">02 Naive illustration</option>
+          <option value="03 Punk/ grunge">03 Punk/ grunge</option>
+          <option value="04 Curated objects">04 Curated objects</option>
+          <option value="05 Distorted portraits">05 Distorted portraits</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label for="inqNotes">Project notes</label>
+        <textarea id="inqNotes" rows="3" placeholder="Tell us about your upcoming campaign or identity refresh..."></textarea>
+      </div>
+      <button class="modal-submit" type="submit">Send inquiry</button>
+    </form>
+    <div class="modal-success" id="inquirySuccess" hidden>
+      Thank you. Your brief has been logged with HALFTONE. We will reply within two business days.
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const SHEETS = {
+    A: {
+      url: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_110010_4359ec6f-574d-413b-a403-0325ee9182ab.png&w=2336&q=88",
+      W: 2336,
+      H: 1744,
+      cols: [[20, 577], [599, 1156], [1179, 1737], [1757, 2317]],
+      rows: [[20, 566], [587, 1141], [1162, 1719]]
+    },
+    B: {
+      url: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_110011_7adeada8-687e-4c85-a9ff-d99b317441a8.png&w=2336&q=88",
+      W: 2336,
+      H: 1744,
+      cols: [[22, 576], [598, 1157], [1178, 1739], [1760, 2314]],
+      rows: [[19, 573], [592, 1147], [1164, 1720]]
+    }
+  };
+
+  function paint(el, id, ew, eh, fx = 0.5, fy = 0.5) {
+    const sheetKey = id[0];
+    const idx = parseInt(id.slice(1), 10);
+    const s = SHEETS[sheetKey];
+    const c = idx % 4;
+    const r = Math.floor(idx / 4);
+    const [x0, x1] = s.cols[c];
+    const [y0, y1] = s.rows[r];
+
+    let x = x0 + 4;
+    let y = y0 + 4;
+    let w = (x1 - x0) - 8;
+    let h = (y1 - y0) - 8;
+
+    const ar = ew / eh;
+    const cr = w / h;
+    if (cr > ar) {
+      const nw = h * ar;
+      x += (w - nw) * fx;
+      w = nw;
+    } else if (cr < ar) {
+      const nh = w / ar;
+      y += (h - nh) * fy;
+      h = nh;
+    }
+
+    el.style.backgroundImage = `url("${s.url}")`;
+    el.style.backgroundSize = `${(s.W / w) * 100}% ${(s.H / h) * 100}%`;
+    el.style.backgroundPosition = `${(x / (s.W - w)) * 100}% ${(y / (s.H - h)) * 100}%`;
+  }
+
+  // Build cover scrolling band
+  const bandCells = ["A1", "B0", "B8", "A4", "B9", "A10", "B11", "A6"];
+  const bandEl = document.getElementById("band");
+  const bandRow = document.getElementById("bandRow");
+  for (let pass = 0; pass < 2; pass++) {
+    for (const id of bandCells) {
+      const card = document.createElement("div");
+      card.className = "band-card";
+      paint(card, id, 1, 1);
+      bandRow.appendChild(card);
+    }
+  }
+
+  // Varied creative compositions for each trend slide
+  const STAGE_PIECES = {
+    "stage-01": [
+      ["A0", 5, 8, 36, 58, 0.5, 0.3],
+      ["A3", 20, 56, 23, 36, 0.5, 0.5],
+      ["A2", 65, 6, 31, 44, 0.5, 0.5],
+      ["A1", 46, 36, 38, 56, 0.5, 0.4]
+    ],
+    "stage-02": [
+      ["A6", 2, 10, 22, 68, 0.5, 0.25],
+      ["A5", 26, 24, 22, 60, 0.5, 0.5],
+      ["A7", 50, 4, 25, 76, 0.5, 0.5],
+      ["A4", 77, 26, 21, 66, 0.5, 0.5]
+    ],
+    "stage-03": [
+      ["A8", 12, 6, 24, 66, 0.5, 0.5],
+      ["A9", 34, 14, 26, 76, 0.5, 0.35],
+      ["A11", 62, 4, 21, 50, 0.5, 0.5],
+      ["A10", 58, 42, 27, 54, 0.5, 0.5]
+    ],
+    "stage-04": [
+      ["B0", 2, 40, 44, 42, 0.5, 0.5],
+      ["B1", 34, 8, 28, 56, 0.5, 0.5],
+      ["B3", 71, 6, 23, 36, 0.5, 0.5],
+      ["B2", 56, 44, 36, 48, 0.5, 0.5]
+    ],
+    "stage-05": [
+      ["B4", 3, 10, 26, 66, 0.35, 0.4],
+      ["B5", 27, 30, 22, 58, 0.5, 0.5],
+      ["B6", 51, 4, 24, 62, 0.5, 0.5],
+      ["B7", 74, 22, 23, 74, 0.5, 0.3]
+    ]
+  };
+
+  const paintedPieces = [];
+
+  for (const [stageId, list] of Object.entries(STAGE_PIECES)) {
+    const stage = document.getElementById(stageId);
+    list.forEach((p, k) => {
+      const [id, left, top, width, height, fx, fy] = p;
+      const el = document.createElement("div");
+      el.className = "piece";
+      el.style.left = left + "%";
+      el.style.top = top + "%";
+      el.style.width = width + "%";
+      el.style.height = height + "%";
+      el.style.setProperty("--d", (0.14 + k * 0.09).toFixed(2) + "s");
+      stage.appendChild(el);
+      paintedPieces.push({ el, id, fx, fy, fallbackW: width, fallbackH: height });
+    });
+  }
+
+  function repaintPieces() {
+    for (const item of paintedPieces) {
+      const rect = item.el.getBoundingClientRect();
+      const ew = rect.width || item.fallbackW;
+      const eh = rect.height || item.fallbackH;
+      paint(item.el, item.id, ew, eh, item.fx, item.fy);
+    }
+  }
+
+  // Horizontal right-to-left page controller
+  const viewport = document.getElementById("viewport");
+  const track = document.getElementById("track");
+  const slides = Array.from(track.querySelectorAll(".slide"));
+  const topbar = document.getElementById("topbar");
+  const navButtons = Array.from(document.querySelectorAll(".topbar-nav button"));
+  const progressBar = document.getElementById("scrollProgress");
+
+  let W = window.innerWidth;
+  let cur = 0;
+
+  function placeTrack(animate) {
+    track.style.transition = animate ? "transform .68s cubic-bezier(.22, .8, .2, 1)" : "none";
+    track.style.transform = `translate3d(${-cur * W}px, 0, 0)`;
+  }
+
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    placeTrack(true);
+    slides.forEach((s, idx) => s.classList.toggle("on", idx === cur));
+
+    const activeSlide = slides[cur];
+    const isLight = activeSlide && activeSlide.dataset.theme === "light";
+    topbar.classList.toggle("scrolled", cur > 0 && !isLight);
+    topbar.classList.toggle("light-bar", Boolean(isLight));
+
+    navButtons.forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.go) === cur);
+    });
+
+    const prog = cur / Math.max(1, slides.length - 1);
+    progressBar.style.transform = `scaleX(${prog})`;
+  }
+
+  function layout() {
+    W = window.innerWidth;
+    placeTrack(false);
+    repaintPieces();
+  }
+
+  window.addEventListener("resize", layout);
+
+  // Topbar & Footer jump links
+  document.addEventListener("click", (e) => {
+    const goBtn = e.target.closest("[data-go]");
+    if (!goBtn) return;
+    go(Number(goBtn.dataset.go));
+  });
+
+  // Wheel / Trackpad vertical or horizontal scroll drives right-to-left page movement
+  // Gesture-gated so OS momentum/inertia tail never auto-advances extra pages
+  let wheelAcc = 0;
+  let wheelLocked = false;
+  let wheelLockTime = 0;
+  let prevAbsDelta = 0;
+  let wheelIdleTimer = null;
+
+  window.addEventListener("wheel", (e) => {
+    if (document.getElementById("inquiryModal").classList.contains("open")) return;
+    e.preventDefault();
+
+    const rawDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const delta = e.deltaMode === 1 ? rawDelta * 32 : e.deltaMode === 2 ? rawDelta * window.innerHeight : rawDelta;
+    const absDelta = Math.abs(delta);
+    if (absDelta < 1) return;
+
+    const now = performance.now();
+
+    clearTimeout(wheelIdleTimer);
+    wheelIdleTimer = setTimeout(() => {
+      wheelAcc = 0;
+      wheelLocked = false;
+      prevAbsDelta = 0;
+    }, 240);
+
+    if (wheelLocked) {
+      // Only treat as a new deliberate scroll if a clear new spike arrives after 450ms
+      const isNewSpike = (now - wheelLockTime > 450) && (absDelta > 28) && (absDelta > prevAbsDelta * 1.85);
+      prevAbsDelta = absDelta;
+      if (!isNewSpike) return;
+      wheelLocked = false;
+      wheelAcc = 0;
+    }
+
+    prevAbsDelta = absDelta;
+    wheelAcc += delta;
+
+    if (Math.abs(wheelAcc) >= 40) {
+      const dir = wheelAcc > 0 ? 1 : -1;
+      wheelAcc = 0;
+      wheelLocked = true;
+      wheelLockTime = now;
+      go(cur + dir);
+    }
+  }, { passive: false });
+
+  // Keyboard navigation
+  window.addEventListener("keydown", (e) => {
+    if (document.getElementById("inquiryModal").classList.contains("open")) return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") {
+      e.preventDefault();
+      go(cur + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+      e.preventDefault();
+      go(cur - 1);
+    }
+  });
+
+  // Swipe / Drag horizontal navigation (rubber-banding at ends)
+  let swipe = null;
+
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    if (e.target.closest(".piece, button, a, input, select, textarea")) return;
+    swipe = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      t: performance.now(),
+      lock: null,
+      dx: 0
+    };
+    viewport.setPointerCapture(e.pointerId);
+  });
+
+  viewport.addEventListener("pointermove", (e) => {
+    if (!swipe || e.pointerId !== swipe.id) return;
+    const rawDx = e.clientX - swipe.x;
+    const rawDy = e.clientY - swipe.y;
+
+    if (!swipe.lock) {
+      if (Math.hypot(rawDx, rawDy) <= 6) return;
+      swipe.lock = Math.abs(rawDx) >= Math.abs(rawDy) ? "h" : "v";
+      if (swipe.lock === "h") {
+        viewport.classList.add("dragging");
+        track.style.transition = "none";
+      }
+    }
+
+    if (swipe.lock === "h") {
+      let dx = rawDx;
+      if ((cur === 0 && dx > 0) || (cur === slides.length - 1 && dx < 0)) {
+        dx *= 0.28;
+      }
+      swipe.dx = dx;
+      track.style.transform = `translate3d(${-cur * W + dx}px, 0, 0)`;
+    }
+  });
+
+  function endSwipe(e) {
+    if (!swipe || e.pointerId !== swipe.id) return;
+    const s = swipe;
+    swipe = null;
+    viewport.classList.remove("dragging");
+    if (viewport.hasPointerCapture(e.pointerId)) {
+      viewport.releasePointerCapture(e.pointerId);
+    }
+    if (s.lock === "h") {
+      const dt = Math.max(1, performance.now() - s.t);
+      const dist = Math.abs(s.dx);
+      const speed = dist / dt;
+      if (dist > W * 0.16 || (dist > 40 && speed > 0.42)) {
+        go(cur + (s.dx < 0 ? 1 : -1));
+      } else {
+        go(cur);
+      }
+    }
+  }
+
+  viewport.addEventListener("pointerup", endSwipe);
+  viewport.addEventListener("pointercancel", endSwipe);
+
+  // Draggable moodboard pieces
+  let topZ = 10;
+  let dragPiece = null;
+
+  track.addEventListener("pointerdown", (e) => {
+    const piece = e.target.closest(".slide.on .piece");
+    if (!piece) return;
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+
+    e.stopPropagation();
+    const stage = piece.parentElement;
+    const stageRect = stage.getBoundingClientRect();
+    piece.classList.add("lift");
+    piece.style.zIndex = String(++topZ);
+    piece.setPointerCapture(e.pointerId);
+
+    dragPiece = {
+      el: piece,
+      id: e.pointerId,
+      sx: e.clientX,
+      sy: e.clientY,
+      sw: stageRect.width || 1,
+      sh: stageRect.height || 1,
+      left: parseFloat(piece.style.left),
+      top: parseFloat(piece.style.top)
+    };
+    piece.style.transform = "scale(1.04)";
+  });
+
+  track.addEventListener("pointermove", (e) => {
+    if (!dragPiece || e.pointerId !== dragPiece.id) return;
+    const dx = e.clientX - dragPiece.sx;
+    const dy = e.clientY - dragPiece.sy;
+    dragPiece.el.style.left = (dragPiece.left + (dx / dragPiece.sw) * 100) + "%";
+    dragPiece.el.style.top = (dragPiece.top + (dy / dragPiece.sh) * 100) + "%";
+    const rot = Math.max(-6, Math.min(6, dx / 40));
+    dragPiece.el.style.transform = `scale(1.04) rotate(${rot}deg)`;
+  });
+
+  function endPieceDrag(e) {
+    if (!dragPiece || e.pointerId !== dragPiece.id) return;
+    const el = dragPiece.el;
+    dragPiece = null;
+    el.classList.remove("lift");
+    el.style.transform = "";
+    if (el.hasPointerCapture(e.pointerId)) {
+      el.releasePointerCapture(e.pointerId);
+    }
+  }
+
+  track.addEventListener("pointerup", endPieceDrag);
+  track.addEventListener("pointercancel", endPieceDrag);
+
+  // Cover band continuous scroll
+  let bandHovered = false;
+  let off = 0;
+  let spd = 1;
+  let lastT = performance.now();
+
+  bandEl.addEventListener("mouseenter", () => { bandHovered = true; });
+  bandEl.addEventListener("mouseleave", () => { bandHovered = false; });
+
+  function tick(now) {
+    const dt = Math.min(0.1, (now - lastT) / 1000);
+    lastT = now;
+
+    const targetSpd = bandHovered ? 0.22 : 1;
+    spd += (targetSpd - spd) * Math.min(1, dt * 3);
+
+    const firstCard = bandRow.firstElementChild;
+    if (firstCard) {
+      const gap = parseFloat(getComputedStyle(bandRow).gap) || 8.8;
+      const unit = firstCard.getBoundingClientRect().width + gap;
+      const loop = unit * 8;
+      if (loop > 0) {
+        off = (off + (unit / 2.05) * spd * dt) % loop;
+        bandRow.style.transform = `translate3d(${-off}px,0,0)`;
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Inquiry modal
+  const modal = document.getElementById("inquiryModal");
+  const form = document.getElementById("inquiryForm");
+  const success = document.getElementById("inquirySuccess");
+  const closeBtn = document.getElementById("closeInquiry");
+
+  function openModal() {
+    form.hidden = false;
+    success.hidden = true;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  document.getElementById("cta").addEventListener("click", openModal);
+  document.getElementById("openInquiryTop").addEventListener("click", openModal);
+  document.getElementById("openInquiryFooter").addEventListener("click", openModal);
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.hidden = true;
+    success.hidden = false;
+  });
+
+  layout();
+  go(0);
+  placeTrack(false);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

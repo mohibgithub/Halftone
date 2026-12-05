@@ -1,0 +1,6 @@
+{
+  "name": "Trend Carousel",
+  "description": "2026's biggest design trends aren't new — an interactive 7-slide square Instagram carousel for HALFTONE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
